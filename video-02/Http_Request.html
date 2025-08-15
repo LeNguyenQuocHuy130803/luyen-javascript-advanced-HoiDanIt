@@ -1,0 +1,109 @@
+<!-- Http Reqeust là việc ta thực hiện 1 hdong nào đó để lấy dc data ( dlieu) -->
+<!--  có thể là việc mình thông qua 1 cái APi nào đó dc cấp cho và lấy dc data từ API đó về ( dạng request)-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Hello, chao mung den voi JS!</h1>
+    <ul id="listPokemon"></ul>
+    
+</body>
+
+<script >
+//     const getlistPokemon = (apiEndpoint, callback ) => {
+//     const  requestAPI = new XMLHttpRequest();  // để gọi và tương tác với sever https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest
+//     requestAPI.open('GET', apiEndpoint);  // open để gọi API, vì bên pokeapi truyền ra nên mình phải dùm get để lê chỗ pokeapi lấy dlieu về
+//     requestAPI.onload = () => {
+//         // if dưới là nếu gọi API thành công 
+//         if (requestAPI.status >= 200 && requestAPI.status <= 300) { // vào đây xem cái giá trị 200 là gì : https://www.npmjs.com/package/http-status-codes
+//             const responseData = JSON.parse(requestAPI.responseText)   // dlieu tra veef cuar XMLHttpRequest sex qua responseText sau ddos chuyeenr dlieu ddos qua dajng JSON        
+//             callback(  responseData);  // gọi callback với responseData là dữ liệu đã lấy được
+//         }
+//     }
+//     requestAPI.send();  // send để gọi API
+// }
+// getlistPokemon('https://pokeapi.co/api/v2/pokemon/', (responseData) =>{ // / ghi dlieu vào ô trong ngoặc để truyênf vaò tham số mình đã gọi ở trên apiEndpoin, callback
+// console.log('DỮ LIEU RESPONSE DATA LẤY DC LÀ :', responseData); // ddaay laf gọi API để lấy dc dlieu trong consolo.log rồi
+// // bây giờ dùng cách này để hiển thị dữ liệu đã lấy được ra ngoài màn hình chính
+// document.getElementById("listPokemon").innerHTML = responseData.results.map(pokeke =>
+//     {
+//         return `<li>${pokeke.name}</li>`;
+//         // nếu không dùng return ta có thể dùng như sau :
+//         // document.getElementById("listPokemon").innerHTML = responseData.results.map(pokeke => `<li>${pokeke.name}</li>`).join("");
+//     }).join("");
+
+// })
+
+// vho vd 2 ne:
+
+var requestAPI = new XMLHttpRequest();
+
+requestAPI.onload  = () => {  // onload nó đi vs status là để hiển thì lỗi thôi
+    if(requestAPI.status >= 200 && requestAPI.status <= 300) {
+
+        // console.log("check cai ay xem :", requestAPI);
+        var responseData = JSON.parse(requestAPI.responseText); // Chuyển dữ liệu từ JSON rồi dùng lệnh dưới render lên màn hình
+       
+        // Render danh sách Pokémon ra màn hình
+        // document.getElementById("listPokemon").innerHTML = requestAPI.responseText;  // ta nên chuyển đổi dữ liệu từ JSON thay vì in toàn bộ responseText lên trang.
+        // sau khi chuyển thanhf dạng json thì dùng lệnh dưới đây để rendeer lên màn hình cho đjep
+        document.getElementById("listPokemon").innerHTML = responseData.results
+            .map(pokemon => `<li>${pokemon.name}</li>`)
+            .join(""); // Chuyển mảng thành chuỗi HTML
+    }   
+}
+// Gọi API
+requestAPI.open('GET', 'https://pokeapi.co/api/v2/pokemon/', true);
+requestAPI.send();
+</script>
+
+</html>
+
+
+<!-- requestAPI.open(method, url, async, user, password);
+method (bắt buộc): Loại request, ví dụ: 'GET', 'POST', 'PUT', 'DELETE'.
+url (bắt buộc): API endpoint để gửi request.
+async (tuỳ chọn, mặc định là true):
+true → Gửi request bất đồng bộ (không chặn code).
+false → Gửi request đồng bộ (chặn code cho đến khi request hoàn tất).
+user & password (tuỳ chọn): Dùng khi request cần xác thực. -->
+
+
+<!-- tự tìm hiểu cái send cái send có nhiều cái như :
+send() ; ko có dlieutrong body cần gửi lên sever sau khi ddax thiết lập xòn open là như cái mình đã làm ở trêntrên
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+send(data) // data là dữ liệu để gửi lên sever đây là dạng Post
+vd: 
+var requestAPI = new XMLHttpRequest();
+requestAPI.open('POST', 'https://example.com/api/users', true);
+requestAPI.setRequestHeader('Content-Type', 'application/json'); // Định dạng JSON
+
+requestAPI.onload = function () {
+    if (requestAPI.status === 201) {
+        console.log('Tạo thành công:', requestAPI.responseText);
+    }
+};
+
+var data = JSON.stringify({ name: "Ash", pokemon: "Pikachu" }); // Chuyển object thành JSON
+requestAPI.send(data); // Gửi dữ liệu lên server
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+djang put : cập nhật dlieu 
+vd :
+var requestAPI = new XMLHttpRequest();
+requestAPI.open('PUT', 'https://example.com/api/users/1', true);
+requestAPI.setRequestHeader('Content-Type', 'application/json');
+
+requestAPI.onload = function () {
+    if (requestAPI.status === 200) {
+        console.log('Cập nhật thành công:', requestAPI.responseText);
+    }
+};
+
+var updateData = JSON.stringify({ name: "Ash Ketchum", pokemon: "Charizard" });
+requestAPI.send(updateData);
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+và dạng delete cx như dạng ko có dlieu ở cái 1 ko cần truyền dlieu vô để gửi lên sever chỉ xử lí trong if và bào là xáo thành coong thôi -->

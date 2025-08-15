@@ -1,0 +1,11 @@
+synchronous : đồng bộ
+asynchronous : bất đồng bộ
+
+thì có thể hiểu như sau nếu thg js muốn xử lí code = chạy code nhanh hơn thg khác nhanh có kết quả hơn thg khác á thì nó ko có chờ lệnh mô hết
+thg mô chạy dc thì chạy trc rồi thg mô chạy chậm chjay yếu thì chjay sau và phải chạy hết all thì mới dc gọi là xong chương trình
+tóm lại là nó ko có chờ , cái reqquets yêu cầu nào dô thì nó sử lí hết cùng một lúc 
+ta nói là hiểu thg đồng bộ là chjay nó phải chờ thg 1 chạy xong thì thg 2 chạy và cứ như thế cho đến khi hết , còn thg l bất đồng bộ thì nó đéo chờ nó có cái j là nó chạy hết sau đó nó sẽ có cơ chế để sắp xếp lại nó theo 
+thứ tự đúng 
+
+còn thg java nó lại khác nó lại phải chờ : dòng code 1 chạy xong thì dòng code 2 mới chạy , dòng code 2 chjay xong thì code 3 mới chạy
+
